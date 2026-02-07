@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Netflix - Watch TV Shows Online, Watch Movies Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="landing-page active">
+        <div class="landing-header">
+            <h1 class="logo">NETFLIX</h1>
+            <button class="btn btn-red" id="signin-btn">Sign In</button>
+        </div>
+        <div class="landing-content">
+            <h1>Unlimited movies, TV shows, and more</h1>
+            <p>Watch anywhere. Cancel anytime.</p>
+            <p class="landing-subtext">Ready to watch? Enter your email to create or restart your membership.</p>
+            <button class="btn btn-large-red btn-center" id="get-started-btn">Get Started ></button>
+        </div>
+        <div class="landing-overlay"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar hidden" id="navbar">
+        <div class="nav-left">
+            <h1 class="logo">NETFLIX</h1>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#tv-shows" class="nav-link" data-page="tv-shows">TV Shows</a></li>
+                <li><a href="#movies" class="nav-link" data-page="movies">Movies</a></li>
+                <li><a href="#new-popular" class="nav-link" data-page="new-popular">New & Popular</a></li>
+                <li><a href="#my-list" class="nav-link" data-page="my-list">My List</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-input" placeholder="Titles, people, genres">
+            </div>
+            <div class="profile-container">
+                <div class="profile-icon" id="profile-icon">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Profile">
+                </div>
+                <div class="profile-dropdown" id="profile-dropdown">
+                    <div class="profile-header">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Profile">
+                        <div class="profile-info">
+                            <h4>Sushmitha</h4>
+                            <p>Premium Member</p>
+                        </div>
+                    </div>
+                    <div class="profile-menu">
+                        <a href="#manage">
+                            <span>✏️</span> Manage Profiles
+                        </a>
+                        <a href="#transfer">
+                            <span>rw</span> Transfer Profile
+                        </a>
+                        <a href="#account">
+                            <span>👤</span> Account Settings
+                        </a>
+                        <a href="#help">
+                            <span>❓</span> Help Center
+                        </a>
+                        <a href="#signout">
+                            <span>🚪</span> Sign Out
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div id="main-content">
+        <!-- Home Page -->
+        <div class="page-content active" id="home">
+            <!-- Hero Banner with Animated Background -->
+            <header class="hero" id="hero-banner">
+                <div class="hero-video-container">
+                    <canvas id="hero-canvas" class="hero-canvas"></canvas>
+                    <div class="hero-overlay"></div>
+                </div>
+                <div class="hero-content">
+                    <span class="series-tag">N SERIES</span>
+                    <h1 class="hero-title">STRANGER THINGS</h1>
+                    <p class="hero-meta">2024 | <span class="rating">16+</span> | 4 Seasons | Sci-Fi</p>
+                    <p class="hero-desc">
+                        When a young boy vanishes, a small town uncovers a mystery involving secret experiments,
+                        terrifying supernatural forces and one strange little girl.
+                    </p>
+                    <div class="hero-btns">
+                        <button class="btn btn-play" id="hero-play-btn">▶ Watch Now</button>
+                        <button class="btn btn-info">ⓘ More Info</button>
+                    </div>
+                </div>
+                <div class="hero-fade-bottom"></div>
+            </header>
+
+            <!-- Movie Rows -->
+            <main class="main-container" id="movie-containers">
+                <!-- Rows will be injected here by JavaScript -->
+            </main>
+        </div>
+
+        <!-- TV Shows Page -->
+        <div class="page-content" id="tv-shows">
+            <div class="page-header">
+                <h1>TV Shows</h1>
+                <p>Binge-worthy series and shows</p>
+            </div>
+            <div class="content-grid" id="tv-shows-grid"></div>
+        </div>
+
+        <!-- Movies Page -->
+        <div class="page-content" id="movies">
+            <div class="page-header">
+                <h1>Movies</h1>
+                <p>Blockbusters and critically acclaimed films</p>
+            </div>
+            <div class="content-grid" id="movies-grid"></div>
+        </div>
+
+        <!-- New & Popular Page -->
+        <div class="page-content" id="new-popular">
+            <div class="page-header">
+                <h1>New & Popular</h1>
+                <p>Latest releases and trending content</p>
+            </div>
+            <div class="content-grid" id="new-popular-grid"></div>
+        </div>
+
+        <!-- My List Page -->
+        <div class="page-content" id="my-list">
+            <div class="page-header">
+                <h1>My List</h1>
+                <p>Your saved favorites</p>
+            </div>
+            <div class="content-grid" id="my-list-grid"></div>
+        </div>
+    </div>
+
+    <!-- Full Screen Video Modal -->
+    <div class="modal" id="video-modal">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div class="video-wrapper">
+                <video id="modal-video" controls autoplay class="modal-video-player">
+                    <source id="video-source" src="" type="video/mp4">
+                    <source id="video-source-webm" src="" type="video/webm">
+                    Your browser does not support the video tag.
+                </video>
+                <div id="youtube-player" class="modal-video-player"></div>
+                <div class="video-placeholder" id="video-placeholder">
+                    <div class="video-placeholder-content">
+                        <div class="play-circle">▶</div>
+                        <h2 id="modal-title">Stranger Things</h2>
+                        <p>Generating video...</p>
+                        <p class="video-note">Please wait while we create your video experience</p>
+                        <div class="loading-spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Sign In Modal -->
+    <div class="modal" id="signin-modal">
+        <div class="modal-overlay" id="close-signin"></div>
+        <div class="modal-content signin-content">
+            <button class="close-modal" id="close-signin-btn">&times;</button>
+            <div class="signin-box">
+                <h2>Sign In</h2>
+                <form id="signin-form">
+                    <div class="form-group">
+                        <input type="text" class="signin-input" placeholder="Email or phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" class="signin-input" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-red btn-block">Sign In</button>
+                    <div class="signin-help">
+                        <div class="remember-me">
+                            <input type="checkbox" id="remember">
+                            <label for="remember">Remember me</label>
+                        </div>
+                        <a href="#">Need help?</a>
+                    </div>
+                </form>
+                <div class="signin-footer">
+                    <p>New to Netflix? <a href="#" id="signup-link">Sign up now</a>.</p>
+                    <p class="captcha-text">This page is protected by Google reCAPTCHA to ensure you're not a bot.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
